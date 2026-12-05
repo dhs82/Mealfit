@@ -15,6 +15,10 @@
   AI 모델의 식사 비율과 학기별 학생 수를 결합해 예상 식수 인원을 계산합니다.
 </p>
 
+### 내가 맡은 일과 검증 결과
+
+교내 영양사들이 실제로 사용한 식수 예측 서비스입니다. 2025년 3인 팀에서 프런트엔드와 백엔드, 모델 연동과 배포를 맡아 영양사가 입력한 식단을 끼니별 예상 인원으로 보여줬습니다. 2026년에는 추론 서비스를 별도 컨테이너로 분리하고 모델 파일과 예측 요청을 자동으로 검사하도록 정비했습니다. [식단을 입력하면 예상 인원이 나오기까지](#case-study)
+
 <p align="center">
   <a href="#tech-stack">기술 스택</a> &nbsp;·&nbsp;
   <a href="#features">주요 기능</a> &nbsp;·&nbsp;
@@ -224,6 +228,14 @@ flowchart LR
 도식에 사용한 아이콘 · [Devicon](https://github.com/devicons/devicon/tree/v2.17.0) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 </details>
+
+<a id="case-study"></a>
+
+### 식단을 입력하면 예상 인원이 나오기까지
+
+예를 들어 급식 대상이 1,000명이고 모델이 반환한 식사 비율이 0.72라면 화면에는 예상 식수 **720명**이 표시됩니다. 교내 서비스에서는 식단 입력, 모델 호출, 인원 계산을 연결했습니다. [직접 예측 시연 화면](docs/images/screenshots/demo-prediction.jpg)
+
+후속 정비에서는 모델과 입력 규격, 의존성을 Lambda용 Docker 이미지 하나로 묶었습니다. 모델을 교체할 때는 파일의 SHA-256 체크섬과 요청 처리 테스트를 확인하고, 대시보드는 React 테스트와 빌드로 검증합니다. [추론 서비스](services/prediction/README.md) · [자동 검사 항목](.github/workflows/ci.yml)
 
 ### 구현에서 살펴볼 부분
 
