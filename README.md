@@ -18,8 +18,8 @@
 <p align="center">
   <a href="#tech-stack">기술 스택</a> &nbsp;·&nbsp;
   <a href="#features">주요 기능</a> &nbsp;·&nbsp;
-  <a href="#screenshots">화면 둘러보기</a> &nbsp;·&nbsp;
-  <a href="#architecture">시스템 구조</a> &nbsp;·&nbsp;
+  <a href="#screenshots">실행 화면</a> &nbsp;·&nbsp;
+  <a href="#architecture">기술 아키텍처</a> &nbsp;·&nbsp;
   <a href="#getting-started">실행 가이드</a> &nbsp;·&nbsp;
   <a href="#documentation">상세 문서</a>
 </p>
@@ -105,9 +105,25 @@
 
 <a id="screenshots"></a>
 
-## 03. 화면으로 보는 Mealfit
+## 03. 실행 화면
 
-> **캡처 환경** · 실제 React 앱을 AWS 예제 설정으로 로컬 실행했습니다. 백엔드 미연결로 저장된 식단·예측 결과가 없으며 일부 조회 오류가 표시됩니다. 운영 데이터나 모델 성능을 보여주는 화면은 아닙니다.
+포트폴리오 시연에 사용한 식단과 인원입니다. 대시보드에서 날짜별 식단과 예상 식수를 확인하고, 직접 예측 화면에서 조건을 조정한 뒤 주간 리포트에서 끼니별 추이를 비교합니다.
+
+### 식수 예측 대시보드
+
+<a href="docs/images/screenshots/demo-dashboard.jpg"><img src="docs/images/screenshots/demo-dashboard.jpg" alt="시연용 식단과 조식·중식·석식의 예상 식수 인원을 함께 보여주는 Mealfit 대시보드" width="100%"></a>
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>직접 예측</strong><br><a href="docs/images/screenshots/demo-prediction.jpg"><img src="docs/images/screenshots/demo-prediction.jpg" alt="요일과 공휴일·시험 여부, 총인원을 지정해 예상 식수 720명을 계산한 직접 예측 화면" width="100%"></a></td>
+    <td width="50%" valign="top"><strong>주간 리포트</strong><br><a href="docs/images/screenshots/demo-report.jpg"><img src="docs/images/screenshots/demo-report.jpg" alt="끼니별 예상 식수 인원과 비율을 표와 선 그래프로 비교하는 주간 리포트" width="100%"></a></td>
+  </tr>
+</table>
+
+<details>
+<summary>로컬 실행 화면과 식단 등록 폼 보기</summary>
+
+AWS 예제 설정으로 React 앱을 로컬 실행한 화면입니다. 백엔드 연결 전 상태여서 식단과 예측 목록이 비어 있고, 일부 화면에 조회 오류가 표시됩니다.
 
 ### 메인 대시보드
 
@@ -172,11 +188,18 @@ TSV·CSV·TXT 파일을 업로드하거나 엑셀 표를 복사한 텍스트를 
 
 </details>
 
+</details>
+
 <a id="architecture"></a>
 
-## 04. 시스템 구조
+## 04. 기술 아키텍처
 
 **데이터 관리와 모델 추론을 나눠 연결합니다.** 식단·학생 수는 GraphQL로 관리하고, 모델 예측은 별도의 HTTP API로 요청합니다.
+
+<a href="docs/images/architecture.png"><img src="docs/images/architecture.png" alt="React에서 AppSync와 DynamoDB로 식단을 관리하고, API Gateway와 Lambda로 식수를 예측하는 AWS 아키텍처" width="100%"></a>
+
+<details>
+<summary>요청 흐름을 Mermaid로 보기</summary>
 
 ```mermaid
 flowchart LR
@@ -197,6 +220,10 @@ flowchart LR
     class API,DB data
     class Gateway,Lambda,Model inference
 ```
+
+도식에 사용한 아이콘 · [Devicon](https://github.com/devicons/devicon/tree/v2.17.0) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
+
+</details>
 
 ### 구현에서 살펴볼 부분
 
